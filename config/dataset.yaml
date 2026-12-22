@@ -1,0 +1,23 @@
+SCEDC:
+  data_format: pkl
+  data_path: ./data/SCEDC/train.pkl
+  weight: 1.0
+  num_event_types: 4
+
+MIND:
+  data_format: pkl
+  data_path: ./data/MIND/train.pkl
+  weight: 1.0
+  num_event_types: 20
+
+weather:
+  data_format: pkl
+  data_path: ./data/weather/train.pkl
+  weight: 1.0
+  num_event_types: 18
+
+music:
+  data_format: pkl
+  data_path: ./data/music/train.pkl
+  weight: 1.0
+  num_event_types: 12

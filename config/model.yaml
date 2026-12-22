@@ -1,0 +1,27 @@
+# runner.py
+opt_lr: 5.e-4
+lora_lr: 5.e-5
+weight_decay: 0.01
+epoch: 50
+batch_size: 64
+patience: 10
+valid_freq: 1
+
+# model.py
+model_path: /data/LLM/
+model_name: deepseek-llm-7b-base
+text_encoder_path: ./bert
+peft_type: lora
+lora_rank: 8  # LoRA rank for query, key, and value projections
+type_embeddings_path: ./embed
+use_quantization: true
+
+# Upgraded ECTRG (history awareness + text innovation + scalar residual gate)
+gate_mode: full  # full | ct_history | innovation_only | linear_scalar | fixed_add | no_text
+dynamic_gate_init_bias: -1.0
+dynamic_gate_reg_ratio: 0.001
+type_modal_residual_scale: 1.0
+type_loss_weight: 1.0
+time_loss_weight: 1.0
+text_aux_loss_weight: 0.5
+innov_loss_weight: 1.0
