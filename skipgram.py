@@ -33,7 +33,7 @@ np.random.seed(args.seed)
 torch.manual_seed(args.seed)
 device = torch.device('cuda', args.device)
 
-with open(f"/data/data/{args.dataset}/train.pkl", 'rb') as f:
+with open(f"./data/{args.dataset}/train.pkl", 'rb') as f:
     data = pickle.load(f)
 split = 'train'
 seqs = data[split]
