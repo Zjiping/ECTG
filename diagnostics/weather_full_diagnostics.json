@@ -1,0 +1,451 @@
+{
+  "dataset": "weather",
+  "gate_mode": "full",
+  "checkpoint": "./result/weather_full_s0/model_weights.pth",
+  "gate_gain_calibration": {
+    "num_events": 3144,
+    "num_valid_text_events": 3099,
+    "with_text_acc_pct": 47.58269786834717,
+    "with_text_rmse": 0.10572733791379575,
+    "bypass_no_text_acc_pct": 28.212466835975647,
+    "bypass_no_text_rmse": 0.1073564113204547,
+    "mean_gate": 0.48376744985580444,
+    "std_gate": 0.032882209867239,
+    "mean_innov_norm": 0.2472648173570633,
+    "std_innov_norm": 0.11921504139900208,
+    "spearman_gate_vs_delta_type_nll": 0.08679967864343516,
+    "spearman_innov_vs_delta_type_nll": -0.058084456606368726,
+    "spearman_innov_vs_gate": 0.07546407409843871,
+    "spearman_gate_vs_delta_time_se": 0.027347637178918534,
+    "gate_quartiles": [
+      {
+        "bin": "Q1",
+        "metric_label": "gate",
+        "count": 744,
+        "value_mean": 0.44205203652381897,
+        "mean_delta_type_nll": 0.46027734875679016,
+        "mean_delta_acc_pct": 19.89247351884842,
+        "mean_delta_time_se": -0.0005632840911857784,
+        "mean_gate": 0.44205203652381897,
+        "mean_innov_norm": 0.26988932490348816
+      },
+      {
+        "bin": "Q2",
+        "metric_label": "gate",
+        "count": 780,
+        "value_mean": 0.47075068950653076,
+        "mean_delta_type_nll": 0.4041423201560974,
+        "mean_delta_acc_pct": 20.64102590084076,
+        "mean_delta_time_se": 0.00038094245246611536,
+        "mean_gate": 0.47075068950653076,
+        "mean_innov_norm": 0.22681374847888947
+      },
+      {
+        "bin": "Q3",
+        "metric_label": "gate",
+        "count": 780,
+        "value_mean": 0.49317657947540283,
+        "mean_delta_type_nll": 0.5238755941390991,
+        "mean_delta_acc_pct": 17.307692766189575,
+        "mean_delta_time_se": -7.839829777367413e-05,
+        "mean_gate": 0.49317657947540283,
+        "mean_innov_norm": 0.25034236907958984
+      },
+      {
+        "bin": "Q4",
+        "metric_label": "gate",
+        "count": 795,
+        "value_mean": 0.5263463258743286,
+        "mean_delta_type_nll": 0.7945843935012817,
+        "mean_delta_acc_pct": 21.132075786590576,
+        "mean_delta_time_se": 0.001480850507505238,
+        "mean_gate": 0.5263463258743286,
+        "mean_innov_norm": 0.24313746392726898
+      }
+    ],
+    "innov_quartiles": [
+      {
+        "bin": "Q1",
+        "metric_label": "innov_norm",
+        "count": 775,
+        "value_mean": 0.14356102049350739,
+        "mean_delta_type_nll": 0.551049530506134,
+        "mean_delta_acc_pct": 23.483870923519135,
+        "mean_delta_time_se": -0.00011048786109313369,
+        "mean_gate": 0.4739390015602112,
+        "mean_innov_norm": 0.14356102049350739
+      },
+      {
+        "bin": "Q2",
+        "metric_label": "innov_norm",
+        "count": 774,
+        "value_mean": 0.18939019739627838,
+        "mean_delta_type_nll": 0.6580506563186646,
+        "mean_delta_acc_pct": 20.542635023593903,
+        "mean_delta_time_se": -9.87717867246829e-05,
+        "mean_gate": 0.4881727397441864,
+        "mean_innov_norm": 0.18939019739627838
+      },
+      {
+        "bin": "Q3",
+        "metric_label": "innov_norm",
+        "count": 775,
+        "value_mean": 0.245090052485466,
+        "mean_delta_type_nll": 0.5333112478256226,
+        "mean_delta_acc_pct": 19.483870267868042,
+        "mean_delta_time_se": 0.0011156845139339566,
+        "mean_gate": 0.49441027641296387,
+        "mean_innov_norm": 0.245090052485466
+      },
+      {
+        "bin": "Q4",
+        "metric_label": "innov_norm",
+        "count": 775,
+        "value_mean": 0.4109433591365814,
+        "mean_delta_type_nll": 0.44939887523651123,
+        "mean_delta_acc_pct": 15.483871102333069,
+        "mean_delta_time_se": 0.0003762566775549203,
+        "mean_gate": 0.4785534143447876,
+        "mean_innov_norm": 0.4109433591365814
+      }
+    ]
+  },
+  "same_text_analysis": {
+    "min_freq": 5,
+    "num_recurring_unique_texts": 9,
+    "mean_within_text_gate_std": 0.006242839697127541,
+    "mean_within_text_gate_range": 0.018229166666666668,
+    "mean_within_text_innov_std": 0.007749564816347427,
+    "mean_within_text_innov_range": 0.02286702725622389,
+    "top_case_studies": [
+      {
+        "text_preview": "The combination of a southward advancing cold front, warm air advection over the cold front, and an approaching shortwave aided in an explosive period that began the afternoon of M...",
+        "count": 5,
+        "gate_mean": 0.510937511920929,
+        "gate_std": 0.010305395349860191,
+        "gate_range": 0.03125,
+        "innov_norm_mean": 0.1719503104686737,
+        "innov_norm_std": 0.008890293538570404,
+        "innov_norm_range": 0.024328187108039856,
+        "high_gate_example": {
+          "prev_type": 14,
+          "curr_type": 8,
+          "curr_dt": 0.006856175605207682,
+          "gate": 0.5234375,
+          "innov_norm": 0.16893905401229858,
+          "delta_type_nll": 0.002665102481842041,
+          "delta_time_se": 0.001457185484468937
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 4,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.4921875,
+          "innov_norm": 0.16713717579841614,
+          "delta_type_nll": -0.2187056839466095,
+          "delta_time_se": 0.033578939735889435
+        }
+      },
+      {
+        "text_preview": "Large scale lift ahead of an upper level shortwave, combined with ample instability and adequate moisture across the region, resulted in numerous thunderstorms across the region. S...",
+        "count": 5,
+        "gate_mean": 0.5093749761581421,
+        "gate_std": 0.009439880959689617,
+        "gate_range": 0.02734375,
+        "innov_norm_mean": 0.15922418236732483,
+        "innov_norm_std": 0.007592600770294666,
+        "innov_norm_range": 0.023510992527008057,
+        "high_gate_example": {
+          "prev_type": 6,
+          "curr_type": 7,
+          "curr_dt": 0.030107470229268074,
+          "gate": 0.52734375,
+          "innov_norm": 0.15763254463672638,
+          "delta_type_nll": -0.34890007972717285,
+          "delta_time_se": 0.00031329295597970486
+        },
+        "low_gate_example": {
+          "prev_type": 14,
+          "curr_type": 15,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.5,
+          "innov_norm": 0.17024017870426178,
+          "delta_type_nll": 2.764094591140747,
+          "delta_time_se": 0.00520463427528739
+        }
+      },
+      {
+        "text_preview": "Scattered showers and thunderstorms affected much of Middle Tennessee from the evening hours on June 6 into and throughout the day on June 7. Numerous reports of wind damage were r...",
+        "count": 5,
+        "gate_mean": 0.5042968988418579,
+        "gate_std": 0.008230979554355145,
+        "gate_range": 0.025390625,
+        "innov_norm_mean": 0.16875991225242615,
+        "innov_norm_std": 0.0026394170708954334,
+        "innov_norm_range": 0.007283687591552734,
+        "high_gate_example": {
+          "prev_type": 14,
+          "curr_type": 8,
+          "curr_dt": 0.004911120515316725,
+          "gate": 0.515625,
+          "innov_norm": 0.16824811697006226,
+          "delta_type_nll": -0.8158817887306213,
+          "delta_time_se": 0.009457411244511604
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 4,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.490234375,
+          "innov_norm": 0.17369885742664337,
+          "delta_type_nll": 0.385070264339447,
+          "delta_time_se": 0.049047473818063736
+        }
+      },
+      {
+        "text_preview": "A series of large, powerful, and damaging supercells moved through central Indiana on the evening of 14 April 2006.\n\nA semi's windshield was broken by baseball hail near Greenfield...",
+        "count": 5,
+        "gate_mean": 0.427734375,
+        "gate_std": 0.006652104202657938,
+        "gate_range": 0.01953125,
+        "innov_norm_mean": 0.1298753321170807,
+        "innov_norm_std": 0.00643686018884182,
+        "innov_norm_range": 0.019124045968055725,
+        "high_gate_example": {
+          "prev_type": 6,
+          "curr_type": 8,
+          "curr_dt": 0.017824916169047356,
+          "gate": 0.439453125,
+          "innov_norm": 0.12168274819850922,
+          "delta_type_nll": -1.645218849182129,
+          "delta_time_se": 0.0024602008052170277
+        },
+        "low_gate_example": {
+          "prev_type": 15,
+          "curr_type": 4,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.419921875,
+          "innov_norm": 0.14080679416656494,
+          "delta_type_nll": -0.2514060139656067,
+          "delta_time_se": 0.056226808577775955
+        }
+      },
+      {
+        "text_preview": "Severe thunderstorms continued to erupt in an unstable environment behind the MCS that moved through north Texas on the 10th. Training cells moved across the northern portions of t...",
+        "count": 5,
+        "gate_mean": 0.500781238079071,
+        "gate_std": 0.005182226188480854,
+        "gate_range": 0.015625,
+        "innov_norm_mean": 0.18434183299541473,
+        "innov_norm_std": 0.00372023181989789,
+        "innov_norm_range": 0.010541483759880066,
+        "high_gate_example": {
+          "prev_type": 3,
+          "curr_type": 8,
+          "curr_dt": 0.0005152588710188866,
+          "gate": 0.5078125,
+          "innov_norm": 0.18217787146568298,
+          "delta_type_nll": -0.21126410365104675,
+          "delta_time_se": -0.0018004777375608683
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 4,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.4921875,
+          "innov_norm": 0.19124537706375122,
+          "delta_type_nll": -0.23712050914764404,
+          "delta_time_se": 0.007463997229933739
+        }
+      },
+      {
+        "text_preview": "Severe thunderstorms broke late in the evening, striking areas hardest from Denver southward. Locations impacted by the storms included but were not limited to:  Aurora, Castle Roc...",
+        "count": 5,
+        "gate_mean": 0.5062500238418579,
+        "gate_std": 0.006346904672682285,
+        "gate_range": 0.015625,
+        "innov_norm_mean": 0.23041987419128418,
+        "innov_norm_std": 0.03393163904547691,
+        "innov_norm_range": 0.10244117677211761,
+        "high_gate_example": {
+          "prev_type": 14,
+          "curr_type": 8,
+          "curr_dt": 0.011250135488808155,
+          "gate": 0.515625,
+          "innov_norm": 0.17089585959911346,
+          "delta_type_nll": -0.275964617729187,
+          "delta_time_se": 0.006485171150416136
+        },
+        "low_gate_example": {
+          "prev_type": 6,
+          "curr_type": 14,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.5,
+          "innov_norm": 0.2487722635269165,
+          "delta_type_nll": 0.646435022354126,
+          "delta_time_se": -0.034528374671936035
+        }
+      },
+      {
+        "text_preview": "Severe thunderstorms developed during the early evening hours of July 18th and moved across northern Illinois.\n\nTrees were blown down. A tree was blown down blocking a road. A gust...",
+        "count": 5,
+        "gate_mean": 0.478515625,
+        "gate_std": 0.0044538103975355625,
+        "gate_range": 0.013671875,
+        "innov_norm_mean": 0.17392979562282562,
+        "innov_norm_std": 0.0014745602384209633,
+        "innov_norm_range": 0.0042931437492370605,
+        "high_gate_example": {
+          "prev_type": 13,
+          "curr_type": 7,
+          "curr_dt": 0.02232154831290245,
+          "gate": 0.484375,
+          "innov_norm": 0.17154300212860107,
+          "delta_type_nll": -0.915392279624939,
+          "delta_time_se": -0.014263642020523548
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 4,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.470703125,
+          "innov_norm": 0.17583614587783813,
+          "delta_type_nll": 1.8492710590362549,
+          "delta_time_se": 0.0005342299118638039
+        }
+      },
+      {
+        "text_preview": "Scattered clusters of thunderstorms developed across much of western North Carolina during early afternoon and continued into the evening hours. A couple of storms produced brief s...",
+        "count": 5,
+        "gate_mean": 0.507031261920929,
+        "gate_std": 0.003827327862381935,
+        "gate_range": 0.01171875,
+        "innov_norm_mean": 0.19826439023017883,
+        "innov_norm_std": 0.0023114525247365236,
+        "innov_norm_range": 0.006488993763923645,
+        "high_gate_example": {
+          "prev_type": 4,
+          "curr_type": 7,
+          "curr_dt": 0.0022036349400877953,
+          "gate": 0.51171875,
+          "innov_norm": 0.19429875910282135,
+          "delta_type_nll": 1.6853289604187012,
+          "delta_time_se": 0.02067829854786396
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 4,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.5,
+          "innov_norm": 0.200787752866745,
+          "delta_type_nll": -1.6557117700576782,
+          "delta_time_se": 0.02662796899676323
+        }
+      },
+      {
+        "text_preview": "Powerful and damaging thunderstorms moved across northern Illinois producing widespread wind damage. The most intense wind damage occurred along a path which began in far western D...",
+        "count": 5,
+        "gate_mean": 0.4375,
+        "gate_std": 0.0017469280865043402,
+        "gate_range": 0.00390625,
+        "innov_norm_mean": 0.1715984046459198,
+        "innov_norm_std": 0.0027490281499922276,
+        "innov_norm_range": 0.007791534066200256,
+        "high_gate_example": {
+          "prev_type": 14,
+          "curr_type": 6,
+          "curr_dt": 0.003983274567872286,
+          "gate": 0.439453125,
+          "innov_norm": 0.17257514595985413,
+          "delta_type_nll": 0.1821395307779312,
+          "delta_time_se": 0.022069673985242844
+        },
+        "low_gate_example": {
+          "prev_type": 14,
+          "curr_type": 15,
+          "curr_dt": 1.9013242535947938e-06,
+          "gate": 0.435546875,
+          "innov_norm": 0.16919109225273132,
+          "delta_type_nll": 0.8057667016983032,
+          "delta_time_se": -0.04012106731534004
+        }
+      }
+    ]
+  },
+  "corruption_stress_test": {
+    "shuffle": [
+      {
+        "ratio": 0.0,
+        "rmse": 0.10572733935214718,
+        "acc_pct": 47.58269720101781,
+        "mean_gate": 0.4837674451435947,
+        "mean_innov_norm": 0.24726482197791386
+      },
+      {
+        "ratio": 0.25,
+        "rmse": 0.11034258702323023,
+        "acc_pct": 44.6882951653944,
+        "mean_gate": 0.4841102976766699,
+        "mean_innov_norm": 0.25146830565662454
+      },
+      {
+        "ratio": 0.5,
+        "rmse": 0.1171775637192353,
+        "acc_pct": 40.839694656488554,
+        "mean_gate": 0.484482771660213,
+        "mean_innov_norm": 0.25699432815956125
+      },
+      {
+        "ratio": 0.75,
+        "rmse": 0.12313142823303161,
+        "acc_pct": 38.199745547073796,
+        "mean_gate": 0.48478907006292354,
+        "mean_innov_norm": 0.2582145612175982
+      },
+      {
+        "ratio": 1.0,
+        "rmse": 0.12082406464901353,
+        "acc_pct": 34.35114503816794,
+        "mean_gate": 0.48465671890125844,
+        "mean_innov_norm": 0.258197885322817
+      }
+    ],
+    "drop": [
+      {
+        "ratio": 0.0,
+        "rmse": 0.10572733935214718,
+        "acc_pct": 47.58269720101781,
+        "mean_gate": 0.4837674451435947,
+        "mean_innov_norm": 0.24726482197791386
+      },
+      {
+        "ratio": 0.25,
+        "rmse": 0.10945029015956045,
+        "acc_pct": 44.56106870229007,
+        "mean_gate": 0.4838992062201994,
+        "mean_innov_norm": 0.24671300965364124
+      },
+      {
+        "ratio": 0.5,
+        "rmse": 0.11130339186845932,
+        "acc_pct": 40.99872773536896,
+        "mean_gate": 0.4835654081230284,
+        "mean_innov_norm": 0.250150006614649
+      },
+      {
+        "ratio": 0.75,
+        "rmse": 0.10364256902846013,
+        "acc_pct": 36.1323155216285,
+        "mean_gate": 0.48484015929665736,
+        "mean_innov_norm": 0.24914969896124597
+      },
+      {
+        "ratio": 1.0,
+        "rmse": 0.10735641150670346,
+        "acc_pct": 28.212468193384222,
+        "mean_gate": 0.0,
+        "mean_innov_norm": 0.0
+      }
+    ]
+  }
+}

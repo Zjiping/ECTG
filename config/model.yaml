@@ -3,7 +3,7 @@ opt_lr: 5.e-4
 lora_lr: 5.e-5
 weight_decay: 0.01
 epoch: 50
-batch_size: 64
+batch_size: 16
 patience: 10
 valid_freq: 1
 

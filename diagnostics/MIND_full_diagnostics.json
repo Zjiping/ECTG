@@ -1,0 +1,479 @@
+{
+  "dataset": "MIND",
+  "gate_mode": "full",
+  "checkpoint": "./result/MIND_full_s0/model_weights.pth",
+  "gate_gain_calibration": {
+    "num_events": 4205,
+    "num_valid_text_events": 4205,
+    "with_text_acc_pct": 36.33769452571869,
+    "with_text_rmse": 0.04554901376073587,
+    "bypass_no_text_acc_pct": 34.83947813510895,
+    "bypass_no_text_rmse": 0.13040095783751063,
+    "mean_gate": 0.3851446509361267,
+    "std_gate": 0.018450213596224785,
+    "mean_innov_norm": 0.18266679346561432,
+    "std_innov_norm": 0.047488849610090256,
+    "spearman_gate_vs_delta_type_nll": 0.08603176135222819,
+    "spearman_innov_vs_delta_type_nll": 0.03809737157151521,
+    "spearman_innov_vs_gate": 0.07019432183538865,
+    "spearman_gate_vs_delta_time_se": -0.1984505479224728,
+    "gate_quartiles": [
+      {
+        "bin": "Q1",
+        "metric_label": "gate",
+        "count": 881,
+        "value_mean": 0.35996025800704956,
+        "mean_delta_type_nll": 0.05353488028049469,
+        "mean_delta_acc_pct": 2.2701475769281387,
+        "mean_delta_time_se": 0.021389393135905266,
+        "mean_gate": 0.35996025800704956,
+        "mean_innov_norm": 0.18620309233665466
+      },
+      {
+        "bin": "Q2",
+        "metric_label": "gate",
+        "count": 1076,
+        "value_mean": 0.37713828682899475,
+        "mean_delta_type_nll": 0.04376300796866417,
+        "mean_delta_acc_pct": 1.9516728818416595,
+        "mean_delta_time_se": 0.01567237824201584,
+        "mean_gate": 0.37713828682899475,
+        "mean_innov_norm": 0.17679902911186218
+      },
+      {
+        "bin": "Q3",
+        "metric_label": "gate",
+        "count": 1194,
+        "value_mean": 0.3902471363544464,
+        "mean_delta_type_nll": 0.07502465695142746,
+        "mean_delta_acc_pct": -0.08375209290534258,
+        "mean_delta_time_se": 0.012734507210552692,
+        "mean_gate": 0.3902471363544464,
+        "mean_innov_norm": 0.1832568496465683
+      },
+      {
+        "bin": "Q4",
+        "metric_label": "gate",
+        "count": 1054,
+        "value_mean": 0.40858855843544006,
+        "mean_delta_type_nll": 0.10955478996038437,
+        "mean_delta_acc_pct": 2.1821631118655205,
+        "mean_delta_time_se": 0.011258858256042004,
+        "mean_gate": 0.40858855843544006,
+        "mean_innov_norm": 0.18503281474113464
+      }
+    ],
+    "innov_quartiles": [
+      {
+        "bin": "Q1",
+        "metric_label": "innov_norm",
+        "count": 1051,
+        "value_mean": 0.13157346844673157,
+        "mean_delta_type_nll": 0.056446969509124756,
+        "mean_delta_acc_pct": 0.0,
+        "mean_delta_time_se": 0.01469742227345705,
+        "mean_gate": 0.38315442204475403,
+        "mean_innov_norm": 0.13157346844673157
+      },
+      {
+        "bin": "Q2",
+        "metric_label": "innov_norm",
+        "count": 1051,
+        "value_mean": 0.16434673964977264,
+        "mean_delta_type_nll": 0.059600744396448135,
+        "mean_delta_acc_pct": 1.8078021705150604,
+        "mean_delta_time_se": 0.015582519583404064,
+        "mean_gate": 0.38495147228240967,
+        "mean_innov_norm": 0.16434673964977264
+      },
+      {
+        "bin": "Q3",
+        "metric_label": "innov_norm",
+        "count": 1051,
+        "value_mean": 0.19098690152168274,
+        "mean_delta_type_nll": 0.06674183905124664,
+        "mean_delta_acc_pct": 2.8544243425130844,
+        "mean_delta_time_se": 0.015500432811677456,
+        "mean_gate": 0.3859512507915497,
+        "mean_innov_norm": 0.19098690152168274
+      },
+      {
+        "bin": "Q4",
+        "metric_label": "innov_norm",
+        "count": 1052,
+        "value_mean": 0.24370206892490387,
+        "mean_delta_type_nll": 0.10189314931631088,
+        "mean_delta_acc_pct": 1.3307984918355942,
+        "mean_delta_time_se": 0.01393935363739729,
+        "mean_gate": 0.3865200877189636,
+        "mean_innov_norm": 0.24370206892490387
+      }
+    ]
+  },
+  "same_text_analysis": {
+    "min_freq": 5,
+    "num_recurring_unique_texts": 111,
+    "mean_within_text_gate_std": 0.005687952585946265,
+    "mean_within_text_gate_range": 0.01659276463963964,
+    "mean_within_text_innov_std": 0.014578443245022549,
+    "mean_within_text_innov_range": 0.045115509481580406,
+    "top_case_studies": [
+      {
+        "text_preview": "T=Kevin Spacey Won't Be Charged in Sexual Assault Case After Accuser Dies | E=Kevin Spacey; Los Angeles County District Attorney | K=Kevin; Spacey; Los; Case | L=The Los Angeles Co...",
+        "count": 26,
+        "gate_mean": 0.3841646611690521,
+        "gate_std": 0.008121323771774769,
+        "gate_range": 0.0390625,
+        "innov_norm_mean": 0.2205813080072403,
+        "innov_norm_std": 0.04839737340807915,
+        "innov_norm_range": 0.25550729036331177,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 13,
+          "curr_dt": 1.0,
+          "gate": 0.392578125,
+          "innov_norm": 0.20896659791469574,
+          "delta_type_nll": 0.19200944900512695,
+          "delta_time_se": 0.009521484375
+        },
+        "low_gate_example": {
+          "prev_type": -1,
+          "curr_type": 13,
+          "curr_dt": 1.0,
+          "gate": 0.353515625,
+          "innov_norm": 0.4415527582168579,
+          "delta_type_nll": -0.029540300369262695,
+          "delta_time_se": 0.087890625
+        }
+      },
+      {
+        "text_preview": "T=Cornell student, 18, found dead in gorge after frat party, reports say | E=Cornell University; Ivy League | K=Ivy; dead; found; gorge | L=A top Ivy League student was found dead ...",
+        "count": 7,
+        "gate_mean": 0.3546316921710968,
+        "gate_std": 0.011758541688323021,
+        "gate_range": 0.03515625,
+        "innov_norm_mean": 0.12685613334178925,
+        "innov_norm_std": 0.021746840327978134,
+        "innov_norm_range": 0.06564647704362869,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.37109375,
+          "innov_norm": 0.10367953032255173,
+          "delta_type_nll": 0.18038493394851685,
+          "delta_time_se": 0.015380859375
+        },
+        "low_gate_example": {
+          "prev_type": 5,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.3359375,
+          "innov_norm": 0.16932600736618042,
+          "delta_type_nll": -0.02558159828186035,
+          "delta_time_se": 0.01763916015625
+        }
+      },
+      {
+        "text_preview": "T=Family of toddler who fell from cruise ship 'utterly crushed' after grandfather charged | E=NBC News | K=fell; like; open; salt | L=The charge of negligent homicide was \"like pou...",
+        "count": 6,
+        "gate_mean": 0.3512369692325592,
+        "gate_std": 0.011129765771329403,
+        "gate_range": 0.033203125,
+        "innov_norm_mean": 0.14182017743587494,
+        "innov_norm_std": 0.017015919089317322,
+        "innov_norm_range": 0.04527564346790314,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.37109375,
+          "innov_norm": 0.11980977654457092,
+          "delta_type_nll": -0.5288004875183105,
+          "delta_time_se": 0.0265350341796875
+        },
+        "low_gate_example": {
+          "prev_type": 10,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.337890625,
+          "innov_norm": 0.16508542001247406,
+          "delta_type_nll": 0.7152214050292969,
+          "delta_time_se": 0.070556640625
+        }
+      },
+      {
+        "text_preview": "T=Divers Find Giant Mysterious 'Egg' Floating In Ocean | E=Norway; World War II | K=Divers; War; Giant; World | L=A team of divers set off to explore a sunken World War II ship off...",
+        "count": 8,
+        "gate_mean": 0.374755859375,
+        "gate_std": 0.00836871936917305,
+        "gate_range": 0.03125,
+        "innov_norm_mean": 0.13015007972717285,
+        "innov_norm_std": 0.007108548190444708,
+        "innov_norm_range": 0.02231568843126297,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 4,
+          "curr_dt": 1.0,
+          "gate": 0.392578125,
+          "innov_norm": 0.11744724959135056,
+          "delta_type_nll": 0.509501039981842,
+          "delta_time_se": -0.0003814697265625
+        },
+        "low_gate_example": {
+          "prev_type": 8,
+          "curr_type": 4,
+          "curr_dt": 1.0,
+          "gate": 0.361328125,
+          "innov_norm": 0.13815902173519135,
+          "delta_type_nll": -0.29747986793518066,
+          "delta_time_se": -0.00384521484375
+        }
+      },
+      {
+        "text_preview": "T=The News In Cartoons | K=eyes; seen; Cartoons; nation's | L=News as seen through the eyes of the nation's editorial cartoonists.",
+        "count": 19,
+        "gate_mean": 0.3943256437778473,
+        "gate_std": 0.007024814374744892,
+        "gate_range": 0.029296875,
+        "innov_norm_mean": 0.16993094980716705,
+        "innov_norm_std": 0.026640312746167183,
+        "innov_norm_range": 0.1087925136089325,
+        "high_gate_example": {
+          "prev_type": 0,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.40625,
+          "innov_norm": 0.16972917318344116,
+          "delta_type_nll": -0.13797688484191895,
+          "delta_time_se": 0.01556396484375
+        },
+        "low_gate_example": {
+          "prev_type": -1,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.376953125,
+          "innov_norm": 0.2454325258731842,
+          "delta_type_nll": -0.13893061876296997,
+          "delta_time_se": -0.00146484375
+        }
+      },
+      {
+        "text_preview": "T=Niagara Falls: Boat stuck on rocks 101 years dislodged | K=Falls; years; Niagara; dislodged | L=High winds and heavy rains dislodged the remains of a barge in the rapids above Ni...",
+        "count": 8,
+        "gate_mean": 0.3701171875,
+        "gate_std": 0.009716673754155636,
+        "gate_range": 0.02734375,
+        "innov_norm_mean": 0.14464561641216278,
+        "innov_norm_std": 0.013544299639761448,
+        "innov_norm_range": 0.04143118858337402,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 7,
+          "curr_dt": 1.0,
+          "gate": 0.380859375,
+          "innov_norm": 0.13218000531196594,
+          "delta_type_nll": 0.8823847770690918,
+          "delta_time_se": 0.0267791748046875
+        },
+        "low_gate_example": {
+          "prev_type": 5,
+          "curr_type": 7,
+          "curr_dt": 1.0,
+          "gate": 0.353515625,
+          "innov_norm": 0.17262378334999084,
+          "delta_type_nll": -0.2237720489501953,
+          "delta_time_se": 0.0419158935546875
+        }
+      },
+      {
+        "text_preview": "T=Photographer Crosses Paths With A Black Cat Unlike Any He's Seen Before | K=Cat; Black; Paths; really | L=Some people might think crossing paths with a black cat is a bad omen bu...",
+        "count": 7,
+        "gate_mean": 0.3624441921710968,
+        "gate_std": 0.008342587389051914,
+        "gate_range": 0.02734375,
+        "innov_norm_mean": 0.14934588968753815,
+        "innov_norm_std": 0.013498339802026749,
+        "innov_norm_range": 0.043981730937957764,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 4,
+          "curr_dt": 1.0,
+          "gate": 0.375,
+          "innov_norm": 0.13612279295921326,
+          "delta_type_nll": -0.6118011474609375,
+          "delta_time_se": 0.00494384765625
+        },
+        "low_gate_example": {
+          "prev_type": 8,
+          "curr_type": 4,
+          "curr_dt": 1.0,
+          "gate": 0.34765625,
+          "innov_norm": 0.17683619260787964,
+          "delta_type_nll": -0.2682216167449951,
+          "delta_time_se": 0.0
+        }
+      },
+      {
+        "text_preview": "T=Couple Cancels Wedding, Keeps $30K as \"Donation\" for Honeymoon Instead | E=Facebook | K=Couple; Instead; Wedding; Facebook | L=In a viral Facebook post, a couple announces they'r...",
+        "count": 7,
+        "gate_mean": 0.3928571343421936,
+        "gate_std": 0.007772538345307112,
+        "gate_range": 0.02734375,
+        "innov_norm_mean": 0.13374002277851105,
+        "innov_norm_std": 0.007081145420670509,
+        "innov_norm_range": 0.017920032143592834,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 4,
+          "curr_dt": 1.0,
+          "gate": 0.40625,
+          "innov_norm": 0.12787002325057983,
+          "delta_type_nll": 0.18944072723388672,
+          "delta_time_se": 0.0107421875
+        },
+        "low_gate_example": {
+          "prev_type": 12,
+          "curr_type": 4,
+          "curr_dt": 1.0,
+          "gate": 0.37890625,
+          "innov_norm": 0.14307492971420288,
+          "delta_type_nll": 0.39393150806427,
+          "delta_time_se": -0.005126953125
+        }
+      },
+      {
+        "text_preview": "T=Woman found dead in Ohio home was likely killed by her Great Danes, police say | E=Ohio | K=Ohio; found; Woman; cuts | L=An officer responding to a possible overdose found a woma...",
+        "count": 6,
+        "gate_mean": 0.3668619692325592,
+        "gate_std": 0.010482579469680786,
+        "gate_range": 0.02734375,
+        "innov_norm_mean": 0.15214014053344727,
+        "innov_norm_std": 0.008271774277091026,
+        "innov_norm_range": 0.02404363453388214,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.37890625,
+          "innov_norm": 0.14676082134246826,
+          "delta_type_nll": 0.2555965781211853,
+          "delta_time_se": 0.00054931640625
+        },
+        "low_gate_example": {
+          "prev_type": 5,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.3515625,
+          "innov_norm": 0.1694294810295105,
+          "delta_type_nll": 0.22990655899047852,
+          "delta_time_se": 0.010986328125
+        }
+      },
+      {
+        "text_preview": "T=New Hampshire Couple's Adventure Ends in Mysterious Death in Texas | E=New Hampshire; Texas; Corpus Christi, Texas; South Texas | K=Texas; New; Hampshire; South | L=Seeking adven...",
+        "count": 8,
+        "gate_mean": 0.379638671875,
+        "gate_std": 0.00850997306406498,
+        "gate_range": 0.025390625,
+        "innov_norm_mean": 0.09217998385429382,
+        "innov_norm_std": 0.006545763462781906,
+        "innov_norm_range": 0.018846899271011353,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.392578125,
+          "innov_norm": 0.10057216137647629,
+          "delta_type_nll": 0.3468223214149475,
+          "delta_time_se": 0.00164794921875
+        },
+        "low_gate_example": {
+          "prev_type": 0,
+          "curr_type": 1,
+          "curr_dt": 1.0,
+          "gate": 0.3671875,
+          "innov_norm": 0.10461746901273727,
+          "delta_type_nll": -0.23410749435424805,
+          "delta_time_se": -0.00457763671875
+        }
+      }
+    ]
+  },
+  "corruption_stress_test": {
+    "shuffle": [
+      {
+        "ratio": 0.0,
+        "rmse": 0.0455490141722207,
+        "acc_pct": 36.33769322235434,
+        "mean_gate": 0.3851446380796671,
+        "mean_innov_norm": 0.18266680453251716
+      },
+      {
+        "ratio": 0.25,
+        "rmse": 0.045245148857033554,
+        "acc_pct": 35.81450653983353,
+        "mean_gate": 0.38460212916171227,
+        "mean_innov_norm": 0.18751891229155515
+      },
+      {
+        "ratio": 0.5,
+        "rmse": 0.044014689279501466,
+        "acc_pct": 35.505350772889415,
+        "mean_gate": 0.3841655209571938,
+        "mean_innov_norm": 0.19306407649508556
+      },
+      {
+        "ratio": 0.75,
+        "rmse": 0.04208354414856025,
+        "acc_pct": 34.910820451843044,
+        "mean_gate": 0.3833884512485137,
+        "mean_innov_norm": 0.19454779035271136
+      },
+      {
+        "ratio": 1.0,
+        "rmse": 0.04061290393756429,
+        "acc_pct": 34.1973840665874,
+        "mean_gate": 0.38274189952437576,
+        "mean_innov_norm": 0.2003953563472462
+      }
+    ],
+    "drop": [
+      {
+        "ratio": 0.0,
+        "rmse": 0.0455490141722207,
+        "acc_pct": 36.33769322235434,
+        "mean_gate": 0.3851446380796671,
+        "mean_innov_norm": 0.18266680453251716
+      },
+      {
+        "ratio": 0.25,
+        "rmse": 0.05978534076202925,
+        "acc_pct": 36.21878715814507,
+        "mean_gate": 0.38515475811584976,
+        "mean_innov_norm": 0.18272903001968607
+      },
+      {
+        "ratio": 0.5,
+        "rmse": 0.07733013822409174,
+        "acc_pct": 35.60047562425684,
+        "mean_gate": 0.38497260883520074,
+        "mean_innov_norm": 0.1820396015735345
+      },
+      {
+        "ratio": 0.75,
+        "rmse": 0.1005320290878931,
+        "acc_pct": 35.386444708680145,
+        "mean_gate": 0.3850760814889336,
+        "mean_innov_norm": 0.1839834155451124
+      },
+      {
+        "ratio": 1.0,
+        "rmse": 0.13040095492806184,
+        "acc_pct": 34.839476813317475,
+        "mean_gate": 0.0,
+        "mean_innov_norm": 0.0
+      }
+    ]
+  }
+}
