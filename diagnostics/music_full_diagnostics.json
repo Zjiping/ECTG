@@ -1,0 +1,479 @@
+{
+  "dataset": "music",
+  "gate_mode": "full",
+  "checkpoint": "./result/music_full_s0/model_weights.pth",
+  "gate_gain_calibration": {
+    "num_events": 23814,
+    "num_valid_text_events": 23814,
+    "with_text_acc_pct": 64.69723582267761,
+    "with_text_rmse": 25.414152560937872,
+    "bypass_no_text_acc_pct": 63.51305842399597,
+    "bypass_no_text_rmse": 26.37403730470555,
+    "mean_gate": 0.5076338052749634,
+    "std_gate": 0.08432258665561676,
+    "mean_innov_norm": 0.16007100045681,
+    "std_innov_norm": 0.0575367733836174,
+    "spearman_gate_vs_delta_type_nll": 0.006855126008376938,
+    "spearman_innov_vs_delta_type_nll": 0.03538080388736232,
+    "spearman_innov_vs_gate": -0.19950293710585462,
+    "spearman_gate_vs_delta_time_se": -0.1401104287926579,
+    "gate_quartiles": [
+      {
+        "bin": "Q1",
+        "metric_label": "gate",
+        "count": 5898,
+        "value_mean": 0.3860309422016144,
+        "mean_delta_type_nll": 0.044133711606264114,
+        "mean_delta_acc_pct": 1.4411664567887783,
+        "mean_delta_time_se": 96.53272247314453,
+        "mean_gate": 0.3860309422016144,
+        "mean_innov_norm": 0.18950489163398743
+      },
+      {
+        "bin": "Q2",
+        "metric_label": "gate",
+        "count": 5671,
+        "value_mean": 0.49353620409965515,
+        "mean_delta_type_nll": 0.027004066854715347,
+        "mean_delta_acc_pct": 1.51648735627532,
+        "mean_delta_time_se": 55.43173599243164,
+        "mean_gate": 0.49353620409965515,
+        "mean_innov_norm": 0.15072159469127655
+      },
+      {
+        "bin": "Q3",
+        "metric_label": "gate",
+        "count": 5669,
+        "value_mean": 0.5484501719474792,
+        "mean_delta_type_nll": 0.022033827379345894,
+        "mean_delta_acc_pct": 0.6173928268253803,
+        "mean_delta_time_se": 35.77418899536133,
+        "mean_gate": 0.5484501719474792,
+        "mean_innov_norm": 0.14756673574447632
+      },
+      {
+        "bin": "Q4",
+        "metric_label": "gate",
+        "count": 6576,
+        "value_mean": 0.5936698317527771,
+        "mean_delta_type_nll": 0.02464354783296585,
+        "mean_delta_acc_pct": 1.1557177640497684,
+        "mean_delta_time_se": 14.796470642089844,
+        "mean_gate": 0.5936698317527771,
+        "mean_innov_norm": 0.15251412987709045
+      }
+    ],
+    "innov_quartiles": [
+      {
+        "bin": "Q1",
+        "metric_label": "innov_norm",
+        "count": 5954,
+        "value_mean": 0.10747991502285004,
+        "mean_delta_type_nll": 0.012943161651492119,
+        "mean_delta_acc_pct": 1.175680197775364,
+        "mean_delta_time_se": 40.59725570678711,
+        "mean_gate": 0.5346638560295105,
+        "mean_innov_norm": 0.10747991502285004
+      },
+      {
+        "bin": "Q2",
+        "metric_label": "innov_norm",
+        "count": 5953,
+        "value_mean": 0.13422617316246033,
+        "mean_delta_type_nll": 0.026100536808371544,
+        "mean_delta_acc_pct": 1.3438601978123188,
+        "mean_delta_time_se": 43.50104522705078,
+        "mean_gate": 0.5113286375999451,
+        "mean_innov_norm": 0.13422617316246033
+      },
+      {
+        "bin": "Q3",
+        "metric_label": "innov_norm",
+        "count": 5953,
+        "value_mean": 0.16160763800144196,
+        "mean_delta_type_nll": 0.030317645519971848,
+        "mean_delta_acc_pct": 0.4367545712739229,
+        "mean_delta_time_se": 47.70726013183594,
+        "mean_gate": 0.5106826424598694,
+        "mean_innov_norm": 0.16160763800144196
+      },
+      {
+        "bin": "Q4",
+        "metric_label": "innov_norm",
+        "count": 5954,
+        "value_mean": 0.23696617782115936,
+        "mean_delta_type_nll": 0.04828441143035889,
+        "mean_delta_acc_pct": 1.780315674841404,
+        "mean_delta_time_se": 67.03556060791016,
+        "mean_gate": 0.47386112809181213,
+        "mean_innov_norm": 0.23696617782115936
+      }
+    ]
+  },
+  "same_text_analysis": {
+    "min_freq": 5,
+    "num_recurring_unique_texts": 803,
+    "mean_within_text_gate_std": 0.05652648754227108,
+    "mean_within_text_gate_range": 0.1927963009806974,
+    "mean_within_text_innov_std": 0.03744246464618163,
+    "mean_within_text_innov_range": 0.13341392834634888,
+    "top_case_studies": [
+      {
+        "text_preview": "GENRE=singer-songwriter",
+        "count": 271,
+        "gate_mean": 0.5053873062133789,
+        "gate_std": 0.08107715100049973,
+        "gate_range": 0.3828125,
+        "innov_norm_mean": 0.20918764173984528,
+        "innov_norm_std": 0.09381864964962006,
+        "innov_norm_range": 0.36335289478302,
+        "high_gate_example": {
+          "prev_type": 0,
+          "curr_type": 3,
+          "curr_dt": 0.048564814031124115,
+          "gate": 0.609375,
+          "innov_norm": 0.15019388496875763,
+          "delta_type_nll": -0.33568400144577026,
+          "delta_time_se": 30.91232681274414
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 3,
+          "curr_dt": 38.9169807434082,
+          "gate": 0.2265625,
+          "innov_norm": 0.3309761881828308,
+          "delta_type_nll": 0.03860461711883545,
+          "delta_time_se": 233.97445678710938
+        }
+      },
+      {
+        "text_preview": "GENRE=singer-songwriter|folk",
+        "count": 233,
+        "gate_mean": 0.582685112953186,
+        "gate_std": 0.08486141264438629,
+        "gate_range": 0.380859375,
+        "innov_norm_mean": 0.16752681136131287,
+        "innov_norm_std": 0.07470439374446869,
+        "innov_norm_range": 0.42044898867607117,
+        "high_gate_example": {
+          "prev_type": 3,
+          "curr_type": 3,
+          "curr_dt": 0.0021412037312984467,
+          "gate": 0.6953125,
+          "innov_norm": 0.10995721817016602,
+          "delta_type_nll": 0.8269343376159668,
+          "delta_time_se": -222.417236328125
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 3,
+          "curr_dt": 26.965242385864258,
+          "gate": 0.314453125,
+          "innov_norm": 0.328565388917923,
+          "delta_type_nll": 0.2383120059967041,
+          "delta_time_se": 1293.8331298828125
+        }
+      },
+      {
+        "text_preview": "GENRE=singer-songwriter|pop",
+        "count": 187,
+        "gate_mean": 0.523944079875946,
+        "gate_std": 0.07216896861791611,
+        "gate_range": 0.3798828125,
+        "innov_norm_mean": 0.2634609043598175,
+        "innov_norm_std": 0.14756807684898376,
+        "innov_norm_range": 0.4537968039512634,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 3,
+          "curr_dt": 0.013946759514510632,
+          "gate": 0.62890625,
+          "innov_norm": 0.125698059797287,
+          "delta_type_nll": -0.7841852903366089,
+          "delta_time_se": 15.954211235046387
+        },
+        "low_gate_example": {
+          "prev_type": 1,
+          "curr_type": 3,
+          "curr_dt": 21.948078155517578,
+          "gate": 0.2490234375,
+          "innov_norm": 0.36166465282440186,
+          "delta_type_nll": -0.16055583953857422,
+          "delta_time_se": -105.9518051147461
+        }
+      },
+      {
+        "text_preview": "GENRE=techno|electronica|house",
+        "count": 26,
+        "gate_mean": 0.48358625173568726,
+        "gate_std": 0.09254661947488785,
+        "gate_range": 0.3759765625,
+        "innov_norm_mean": 0.16330331563949585,
+        "innov_norm_std": 0.06795317679643631,
+        "innov_norm_range": 0.3044063150882721,
+        "high_gate_example": {
+          "prev_type": 2,
+          "curr_type": 2,
+          "curr_dt": 0.01006944477558136,
+          "gate": 0.609375,
+          "innov_norm": 0.10671791434288025,
+          "delta_type_nll": -0.6038691997528076,
+          "delta_time_se": 15.562444686889648
+        },
+        "low_gate_example": {
+          "prev_type": 1,
+          "curr_type": 2,
+          "curr_dt": 24.17021942138672,
+          "gate": 0.2333984375,
+          "innov_norm": 0.39617854356765747,
+          "delta_type_nll": 0.26950573921203613,
+          "delta_time_se": 41.229736328125
+        }
+      },
+      {
+        "text_preview": "GENRE=country|singer-songwriter|folk",
+        "count": 14,
+        "gate_mean": 0.5440848469734192,
+        "gate_std": 0.10033902525901794,
+        "gate_range": 0.373046875,
+        "innov_norm_mean": 0.15596899390220642,
+        "innov_norm_std": 0.06757525354623795,
+        "innov_norm_range": 0.24734914302825928,
+        "high_gate_example": {
+          "prev_type": 3,
+          "curr_type": 3,
+          "curr_dt": 0.007488425821065903,
+          "gate": 0.66015625,
+          "innov_norm": 0.12197057157754898,
+          "delta_type_nll": 0.17497199773788452,
+          "delta_time_se": 18.784971237182617
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 3,
+          "curr_dt": 25.067256927490234,
+          "gate": 0.287109375,
+          "innov_norm": 0.35033589601516724,
+          "delta_type_nll": 0.45256102085113525,
+          "delta_time_se": 77.39645385742188
+        }
+      },
+      {
+        "text_preview": "GENRE=singer-songwriter|pop|rock",
+        "count": 52,
+        "gate_mean": 0.526686429977417,
+        "gate_std": 0.07893369346857071,
+        "gate_range": 0.3681640625,
+        "innov_norm_mean": 0.18976818025112152,
+        "innov_norm_std": 0.0950939953327179,
+        "innov_norm_range": 0.3365103006362915,
+        "high_gate_example": {
+          "prev_type": 1,
+          "curr_type": 3,
+          "curr_dt": 0.005347222089767456,
+          "gate": 0.61328125,
+          "innov_norm": 0.12415197491645813,
+          "delta_type_nll": -0.2683671712875366,
+          "delta_time_se": 22.343761444091797
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 3,
+          "curr_dt": 22.991308212280273,
+          "gate": 0.2451171875,
+          "innov_norm": 0.39693886041641235,
+          "delta_type_nll": -0.09111332893371582,
+          "delta_time_se": 547.2362060546875
+        }
+      },
+      {
+        "text_preview": "GENRE=funk|soul",
+        "count": 34,
+        "gate_mean": 0.5638786554336548,
+        "gate_std": 0.0995074138045311,
+        "gate_range": 0.365234375,
+        "innov_norm_mean": 0.1676802784204483,
+        "innov_norm_std": 0.05963335931301117,
+        "innov_norm_range": 0.19980034232139587,
+        "high_gate_example": {
+          "prev_type": 0,
+          "curr_type": 4,
+          "curr_dt": 0.004652777686715126,
+          "gate": 0.6796875,
+          "innov_norm": 0.119782954454422,
+          "delta_type_nll": -0.11894774436950684,
+          "delta_time_se": 169.61048889160156
+        },
+        "low_gate_example": {
+          "prev_type": 1,
+          "curr_type": 4,
+          "curr_dt": 40.39445495605469,
+          "gate": 0.314453125,
+          "innov_norm": 0.26995426416397095,
+          "delta_type_nll": 0.01429128646850586,
+          "delta_time_se": 692.2528076171875
+        }
+      },
+      {
+        "text_preview": "GENRE=progressive rock|alternative rock|rock",
+        "count": 119,
+        "gate_mean": 0.5483028888702393,
+        "gate_std": 0.06521859019994736,
+        "gate_range": 0.359375,
+        "innov_norm_mean": 0.1256384551525116,
+        "innov_norm_std": 0.04097329080104828,
+        "innov_norm_range": 0.3073674440383911,
+        "high_gate_example": {
+          "prev_type": 3,
+          "curr_type": 0,
+          "curr_dt": 0.01769675873219967,
+          "gate": 0.61328125,
+          "innov_norm": 0.07710551470518112,
+          "delta_type_nll": -0.1513998806476593,
+          "delta_time_se": 61.55398178100586
+        },
+        "low_gate_example": {
+          "prev_type": 2,
+          "curr_type": 0,
+          "curr_dt": 21.029050827026367,
+          "gate": 0.25390625,
+          "innov_norm": 0.37845298647880554,
+          "delta_type_nll": 0.0559847354888916,
+          "delta_time_se": -978.8870849609375
+        }
+      },
+      {
+        "text_preview": "GENRE=electropop|electronic|pop",
+        "count": 22,
+        "gate_mean": 0.443359375,
+        "gate_std": 0.100589819252491,
+        "gate_range": 0.35546875,
+        "innov_norm_mean": 0.17689219117164612,
+        "innov_norm_std": 0.09887917339801788,
+        "innov_norm_range": 0.3871409595012665,
+        "high_gate_example": {
+          "prev_type": 2,
+          "curr_type": 1,
+          "curr_dt": 0.0024421296548098326,
+          "gate": 0.5625,
+          "innov_norm": 0.14233747124671936,
+          "delta_type_nll": 0.12843036651611328,
+          "delta_time_se": 26.155441284179688
+        },
+        "low_gate_example": {
+          "prev_type": 3,
+          "curr_type": 1,
+          "curr_dt": 23.963102340698242,
+          "gate": 0.20703125,
+          "innov_norm": 0.47846105694770813,
+          "delta_type_nll": 0.3147491216659546,
+          "delta_time_se": 174.50665283203125
+        }
+      },
+      {
+        "text_preview": "GENRE=downtempo|electronic",
+        "count": 146,
+        "gate_mean": 0.4672717750072479,
+        "gate_std": 0.07785356789827347,
+        "gate_range": 0.3544921875,
+        "innov_norm_mean": 0.14292947947978973,
+        "innov_norm_std": 0.05935590714216232,
+        "innov_norm_range": 0.29212427139282227,
+        "high_gate_example": {
+          "prev_type": 0,
+          "curr_type": 2,
+          "curr_dt": 0.02673611044883728,
+          "gate": 0.59765625,
+          "innov_norm": 0.12110944092273712,
+          "delta_type_nll": -0.24387338757514954,
+          "delta_time_se": 3.2766268253326416
+        },
+        "low_gate_example": {
+          "prev_type": 2,
+          "curr_type": 2,
+          "curr_dt": 25.97659683227539,
+          "gate": 0.2431640625,
+          "innov_norm": 0.323812335729599,
+          "delta_type_nll": -0.2853893041610718,
+          "delta_time_se": 480.8624267578125
+        }
+      }
+    ]
+  },
+  "corruption_stress_test": {
+    "shuffle": [
+      {
+        "ratio": 0.0,
+        "rmse": 25.41415317018626,
+        "acc_pct": 64.69723691945914,
+        "mean_gate": 0.5076337875041992,
+        "mean_innov_norm": 0.1600709998498508
+      },
+      {
+        "ratio": 0.25,
+        "rmse": 25.420979745228028,
+        "acc_pct": 64.49567481313512,
+        "mean_gate": 0.5077769871451667,
+        "mean_innov_norm": 0.16753414918265674
+      },
+      {
+        "ratio": 0.5,
+        "rmse": 25.42041617733272,
+        "acc_pct": 64.27731586461746,
+        "mean_gate": 0.5073697785441337,
+        "mean_innov_norm": 0.17441616831653173
+      },
+      {
+        "ratio": 0.75,
+        "rmse": 25.451132947075887,
+        "acc_pct": 63.79440665154951,
+        "mean_gate": 0.5075133472563408,
+        "mean_innov_norm": 0.18208378971879485
+      },
+      {
+        "ratio": 1.0,
+        "rmse": 25.44589496334415,
+        "acc_pct": 63.27790375409423,
+        "mean_gate": 0.5071411594151549,
+        "mean_innov_norm": 0.18962466106553358
+      }
+    ],
+    "drop": [
+      {
+        "ratio": 0.0,
+        "rmse": 25.41415317018626,
+        "acc_pct": 64.69723691945914,
+        "mean_gate": 0.5076337875041992,
+        "mean_innov_norm": 0.1600709998498508
+      },
+      {
+        "ratio": 0.25,
+        "rmse": 25.530059062961705,
+        "acc_pct": 64.5124716553288,
+        "mean_gate": 0.5074381023852164,
+        "mean_innov_norm": 0.1601729017875005
+      },
+      {
+        "ratio": 0.5,
+        "rmse": 25.648396373012393,
+        "acc_pct": 64.15553875871336,
+        "mean_gate": 0.5071475509012016,
+        "mean_innov_norm": 0.1602604091863766
+      },
+      {
+        "ratio": 0.75,
+        "rmse": 25.930407407228536,
+        "acc_pct": 63.874191651969426,
+        "mean_gate": 0.5080969146749318,
+        "mean_innov_norm": 0.16052059985153838
+      },
+      {
+        "ratio": 1.0,
+        "rmse": 26.37403676337158,
+        "acc_pct": 63.51305954480557,
+        "mean_gate": 0.0,
+        "mean_innov_norm": 0.0
+      }
+    ]
+  }
+}

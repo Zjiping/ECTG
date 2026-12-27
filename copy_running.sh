@@ -27,11 +27,11 @@ DEVICE=3
 # done
 
 # # 3. 零重训诊断 Table 4（每个数据集约 2–5 分钟）
-for ds in weather SCEDC music MIND; do
-  python diagnose_gates.py -d $ds \
-    --model_path "$MODEL_PATH" \
-    --model_name "$MODEL_NAME" \
-    --gate_mode full \
-    --load_model_path ./result/${ds}_full_s0/model_weights.pth \
-    --output_dir ./diagnostics
-done
+# for ds in weather SCEDC music MIND; do
+#   python diagnose_gates.py -d $ds \
+#     --model_path "$MODEL_PATH" \
+#     --model_name "$MODEL_NAME" \
+#     --gate_mode full \
+#     --load_model_path ./result/${ds}_full_s0/model_weights.pth \
+#     --output_dir ./diagnostics
+# done
