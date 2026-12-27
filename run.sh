@@ -1,166 +1,94 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -e
 
-cd "$(dirname "$0")"
+# 与 running.sh 保持一致：在 ECTG 仓库根目录运行 bash run.sh。
+MODEL_PATH="./LLM/"
+MODEL_NAME="deepseek-7b"
+DEVICE=0
 
-# Usage: bash run.sh [all|ablation|main|diagnostics]
-# Override, for example: DEVICE=3 SEEDS="0 1" bash run.sh ablation
-STAGE="${1:-all}"
-MODEL_PATH="${MODEL_PATH:-./LLM/}"
-MODEL_PATH="${MODEL_PATH%/}/"
-MODEL_NAME="${MODEL_NAME:-deepseek-7b}"
-TEXT_ENCODER_PATH="${TEXT_ENCODER_PATH:-./bert}"
-TYPE_EMBED_DIR="${TYPE_EMBED_DIR:-./embed}"
-DEVICE="${DEVICE:-0}"
-RUN_ROOT="${RUN_ROOT:-./result/supplement_current_embeddings}"
-DIAG_SEED="${DIAG_SEED:-0}"
-LOCAL_MAX_EVENTS="${LOCAL_MAX_EVENTS:-256}"
-read -r -a SEED_LIST <<< "${SEEDS:-0 1 1037}"
-DATASETS=(weather SCEDC music MIND)
-ABLATION_DATASETS=(weather SCEDC)
+# 这批实验使用了更新后的 type_embeddings.pt。结果名称加 recheck，
+# 避免覆盖之前使用旧嵌入训练的 ./result/${ds}_full_s0 等检查点。
+# 三个随机种子用于报告均值和波动；所有对照采用相同种子与配置。
 
-case "$STAGE" in
-  all|ablation|main|diagnostics) ;;
-  *) echo "Usage: bash run.sh [all|ablation|main|diagnostics]" >&2; exit 2 ;;
-esac
-if (( ${#SEED_LIST[@]} == 0 )); then
-  echo "SEEDS must contain at least one seed." >&2
-  exit 2
-fi
-
-for path in "${MODEL_PATH}${MODEL_NAME}" "$TEXT_ENCODER_PATH" \
-            "$TYPE_EMBED_DIR/type_embeddings.pt"; do
-  if [[ ! -e "$path" ]]; then
-    echo "Missing required input: $path" >&2
-    exit 1
-  fi
-done
-for dataset in "${DATASETS[@]}"; do
-  for split in train dev test; do
-    if [[ ! -f "data/${dataset}/${split}.pkl" ]]; then
-      echo "Missing dataset split: data/${dataset}/${split}.pkl" >&2
-      exit 1
-    fi
+# 1. 完整 2×2 消融：先在 Weather 和 SCEDC 上验证两个新增模块。
+# linear_scalar   = 原始 ECTRG，既无连续时间历史，也无文本新量提取。
+# ct_history      = 仅增加连续时间历史。
+# innovation_only = 仅增加文本新量提取。
+# full            = 同时增加两项。
+# 这四组必须在相同数据、模型和种子下比较，才能判断每项改动的贡献。
+for ds in weather SCEDC; do
+  for seed in 0 1 1037; do
+    for mode in linear_scalar ct_history innovation_only full; do
+      python main.py -d "$ds" \
+        --model_path "$MODEL_PATH" \
+        --model_name "$MODEL_NAME" \
+        --gate_mode "$mode" \
+        --seed "$seed" \
+        --gpu "$DEVICE" \
+        --save_dir ./result/recheck_${ds}_${mode}_s${seed}
+    done
   done
 done
 
-# Reject mixing checkpoints created with different code, embeddings, data,
-# model location, or training config. The pretrained model contents must also
-# remain unchanged at MODEL_PATH between runs.
-mkdir -p "$RUN_ROOT"
-manifest_tmp="$(mktemp)"
-trap 'rm -f "$manifest_tmp"' EXIT
-{
-  printf 'MODEL_PATH=%s\nMODEL_NAME=%s\nTEXT_ENCODER_PATH=%s\nTYPE_EMBED_DIR=%s\n' \
-    "$MODEL_PATH" "$MODEL_NAME" "$TEXT_ENCODER_PATH" "$TYPE_EMBED_DIR"
-  python - "$TYPE_EMBED_DIR/type_embeddings.pt" <<'PY'
-import hashlib
-import sys
-from pathlib import Path
+# 2. 四数据集主表对照：比较 Full、原始门控与独立训练的无文本模型。
+# Weather 和 SCEDC 的 Full、linear_scalar 已在第 1 段跑过，这里不重复。
+# no_text 是单独训练的基线，不能用 Full 模型推理时关闭文本来代替。
+for ds in weather SCEDC; do
+  for seed in 0 1 1037; do
+    python main.py -d "$ds" \
+      --model_path "$MODEL_PATH" \
+      --model_name "$MODEL_NAME" \
+      --gate_mode no_text \
+      --seed "$seed" \
+      --gpu "$DEVICE" \
+      --save_dir ./result/recheck_${ds}_no_text_s${seed}
+  done
+done
 
-paths = [Path(name) for name in (
-    'main.py', 'runner.py', 'model.py', 'layer.py', 'dataset.py',
-    'config.py', 'utils.py', 'config/model.yaml', 'config/dataset.yaml')]
-paths.append(Path(sys.argv[1]))
-paths += [Path('data') / name / f'{split}.pkl'
-          for name in ('weather', 'SCEDC', 'music', 'MIND')
-          for split in ('train', 'dev', 'test')]
-for path in paths:
-    digest = hashlib.sha256()
-    with path.open('rb') as source:
-        for chunk in iter(lambda: source.read(1024 * 1024), b''):
-            digest.update(chunk)
-    print(f'{digest.hexdigest()}  {path}')
-PY
-} > "$manifest_tmp"
-if [[ -f "$RUN_ROOT/inputs.sha256.txt" ]]; then
-  if ! cmp -s "$manifest_tmp" "$RUN_ROOT/inputs.sha256.txt"; then
-    echo "Inputs differ from $RUN_ROOT/inputs.sha256.txt; choose a new RUN_ROOT." >&2
-    exit 1
-  fi
-else
-  cp "$manifest_tmp" "$RUN_ROOT/inputs.sha256.txt"
-fi
-
-run_train() {
-  local dataset="$1" mode="$2" seed="$3"
-  local out="${RUN_ROOT}/${dataset}_${mode}_s${seed}"
-  if [[ -f "$out/.complete" && -f "$out/model_weights.pth" ]]; then
-    echo "Already complete: $out"
-    return
-  fi
-  mkdir -p "$out"
-  echo "Training dataset=$dataset mode=$mode seed=$seed"
-  python main.py -d "$dataset" \
-    --model_path "$MODEL_PATH" --model_name "$MODEL_NAME" \
-    --text_encoder_path "$TEXT_ENCODER_PATH" \
-    --type_embeddings_path "$TYPE_EMBED_DIR" \
-    --gate_mode "$mode" --seed "$seed" --gpu "$DEVICE" \
-    --save_dir "$out" 2>&1 | tee "$out/console.log"
-  if [[ ! -f "$out/model_weights.pth" ]]; then
-    echo "Training returned without a checkpoint: $out" >&2
-    exit 1
-  fi
-  touch "$out/.complete"
-}
-
-run_ablation() {
-  # Complete 2 x 2: neither, history only, innovation only, both.
-  for dataset in "${ABLATION_DATASETS[@]}"; do
-    for seed in "${SEED_LIST[@]}"; do
-      for mode in linear_scalar ct_history innovation_only full; do
-        run_train "$dataset" "$mode" "$seed"
-      done
+for ds in music MIND; do
+  for seed in 0 1 1037; do
+    for mode in linear_scalar full no_text; do
+      python main.py -d "$ds" \
+        --model_path "$MODEL_PATH" \
+        --model_name "$MODEL_NAME" \
+        --gate_mode "$mode" \
+        --seed "$seed" \
+        --gpu "$DEVICE" \
+        --save_dir ./result/recheck_${ds}_${mode}_s${seed}
     done
   done
-}
+done
 
-run_main() {
-  # Fair comparison with the original gate and a separately trained no-text model.
-  for dataset in "${DATASETS[@]}"; do
-    for seed in "${SEED_LIST[@]}"; do
-      for mode in full linear_scalar no_text; do
-        run_train "$dataset" "$mode" "$seed"
-      done
-    done
+# 3. 零重训诊断：对同一数据集的 Full 和原始门控施加相同的
+# 文本打乱、文本缺失，并查看门控与全序列无文本旁路收益的相关性。
+# 固定使用上面实际生成的 s0 检查点；输出保存在独立目录。
+for ds in weather SCEDC music MIND; do
+  for mode in full linear_scalar; do
+    python diagnose_gates.py -d "$ds" \
+      --model_path "$MODEL_PATH" \
+      --model_name "$MODEL_NAME" \
+      --gate_mode "$mode" \
+      --seed 0 \
+      --gpu "$DEVICE" \
+      --load_model_path ./result/recheck_${ds}_${mode}_s0/model_weights.pth \
+      --output_dir ./diagnostics/recheck
   done
-}
+done
 
-run_diagnostics() {
-  local diag_dir="${RUN_ROOT}/diagnostics"
-  mkdir -p "$diag_dir"
-  for dataset in "${DATASETS[@]}"; do
-    for mode in full linear_scalar; do
-      local train_dir="${RUN_ROOT}/${dataset}_${mode}_s${DIAG_SEED}"
-      if [[ ! -f "$train_dir/.complete" ]]; then
-        echo "Missing completed checkpoint for diagnostic: $train_dir" >&2
-        exit 1
-      fi
-      local checkpoint="$train_dir/model_weights.pth"
-      echo "Diagnosing dataset=$dataset mode=$mode seed=$DIAG_SEED"
-      python diagnose_gates.py -d "$dataset" \
-        --model_path "$MODEL_PATH" --model_name "$MODEL_NAME" \
-        --text_encoder_path "$TEXT_ENCODER_PATH" \
-        --type_embeddings_path "$TYPE_EMBED_DIR" \
-        --gate_mode "$mode" --seed "$DIAG_SEED" --gpu "$DEVICE" \
-        --load_model_path "$checkpoint" --output_dir "$diag_dir" \
-        2>&1 | tee "$diag_dir/${dataset}_${mode}_console.log"
-      python diagnose_local_text.py -d "$dataset" \
-        --model_path "$MODEL_PATH" --model_name "$MODEL_NAME" \
-        --text_encoder_path "$TEXT_ENCODER_PATH" \
-        --type_embeddings_path "$TYPE_EMBED_DIR" \
-        --gate_mode "$mode" --seed "$DIAG_SEED" --gpu "$DEVICE" \
-        --load_model_path "$checkpoint" \
-        --max_events "$LOCAL_MAX_EVENTS" --batch_size 8 \
-        --output_path "$diag_dir/${dataset}_${mode}_local.json" \
-        2>&1 | tee "$diag_dir/${dataset}_${mode}_local_console.log"
-    done
+# 4. 局部文本诊断：只遮蔽当前位置的一条文本，保留此前的文本。
+# 与第 3 段“关闭整条序列的文本”相比，这里更适合判断当前位置门控
+# 是否与该位置文本带来的下一事件类型预测收益一致。
+# 每个数据集最多抽取 256 个事件；输出每个事件及汇总统计。
+for ds in weather SCEDC music MIND; do
+  for mode in full linear_scalar; do
+    python diagnose_local_text.py -d "$ds" \
+      --model_path "$MODEL_PATH" \
+      --model_name "$MODEL_NAME" \
+      --gate_mode "$mode" \
+      --seed 0 \
+      --gpu "$DEVICE" \
+      --load_model_path ./result/recheck_${ds}_${mode}_s0/model_weights.pth \
+      --max_events 256 \
+      --output_path ./diagnostics/recheck/${ds}_${mode}_local.json
   done
-}
-
-case "$STAGE" in
-  all) run_ablation; run_main; run_diagnostics ;;
-  ablation) run_ablation ;;
-  main) run_main ;;
-  diagnostics) run_diagnostics ;;
-esac
+done
