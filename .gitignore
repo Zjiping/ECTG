@@ -2,3 +2,4 @@ __pycache__/
 bert/
 result/
 LLM/
+diagnostics/

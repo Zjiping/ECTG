@@ -6,7 +6,7 @@ set -euo pipefail
 MODEL_PATH="./LLM/"
 MODEL_NAME="deepseek-7b"
 DEVICE=3
-BATCH_SIZE=8
+BATCH_SIZE=16
 
 # 新模型提交 581194c 的实验单独保存，不使用旧模型的检查点。
 RESULT_DIR="./result/model_adjust_581194c"
@@ -20,7 +20,7 @@ DIAG_DIR="./diagnostics/model_adjust_581194c"
 # 所有模式都使用相同模型、数据、batch size 和种子，以比较 ACC 与 RMSE。
 for ds in weather SCEDC music MIND; do
   for seed in 0 1 2; do
-    for mode in linear_scalar ct_history innovation_only full; do
+    for mode in linear_scalar; do # full ct_history innovation_only 
       save_dir="${RESULT_DIR}/${ds}_${mode}_s${seed}"
 
       # 已完整跑完的实验可跳过；若仅有部分文件则暂停，避免混合日志。
@@ -56,22 +56,22 @@ done
 # 同文本跨上下文差异，以及文本打乱和缺失时的预测表现。
 # 诊断不更新模型参数，因此这一段没有额外训练。
 # 每个种子使用独立输出目录，避免 diagnose_gates.py 覆盖同名 JSON/PDF。
-for ds in weather SCEDC music MIND; do
-  for seed in 0 1 2; do
-    checkpoint="${RESULT_DIR}/${ds}_full_s${seed}/model_weights.pth"
-    if [[ ! -f "$checkpoint" ]]; then
-      echo "缺少诊断所需检查点：$checkpoint" >&2
-      exit 1
-    fi
+# for ds in weather SCEDC music MIND; do
+#   for seed in 0 1 2; do
+#     checkpoint="${RESULT_DIR}/${ds}_full_s${seed}/model_weights.pth"
+#     if [[ ! -f "$checkpoint" ]]; then
+#       echo "缺少诊断所需检查点：$checkpoint" >&2
+#       exit 1
+#     fi
 
-    python diagnose_gates.py -d "$ds" \
-      --model_path "$MODEL_PATH" \
-      --model_name "$MODEL_NAME" \
-      --gate_mode full \
-      --seed "$seed" \
-      --batch_size "$BATCH_SIZE" \
-      --gpu "$DEVICE" \
-      --load_model_path "$checkpoint" \
-      --output_dir "${DIAG_DIR}/s${seed}"
-  done
-done
+#     python diagnose_gates.py -d "$ds" \
+#       --model_path "$MODEL_PATH" \
+#       --model_name "$MODEL_NAME" \
+#       --gate_mode full \
+#       --seed "$seed" \
+#       --batch_size "$BATCH_SIZE" \
+#       --gpu "$DEVICE" \
+#       --load_model_path "$checkpoint" \
+#       --output_dir "${DIAG_DIR}/s${seed}"
+#   done
+# done
