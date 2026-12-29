@@ -328,6 +328,7 @@ class EventConditionedTextGate(nn.Module):
                 "innov_loss": zero_scalar,
                 "gate_reg_loss": zero_scalar,
                 "innov_norm": zero_norm,
+                "rel_innov": zero_norm,
             }
 
         # Step 1: Causal continuous-time structured history state h_i^{struct}
@@ -346,13 +347,18 @@ class EventConditionedTextGate(nn.Module):
                 sq_err = ((pred_text.float() - target_text.float()) ** 2).mean(dim=-1)
                 innov_loss = (sq_err * valid_mask.float()).sum() / valid_mask.float().sum().clamp_min(1.0)
             raw_innovation = (text_emb - pred_text.detach().to(text_emb.dtype)) * valid_mask.to(text_emb.dtype).unsqueeze(-1)
+            d_norm = (raw_innovation.float().pow(2).sum(dim=-1, keepdim=True) + 1e-12).sqrt()
+            x_norm = (text_emb.float().pow(2).sum(dim=-1, keepdim=True) + 1e-12).sqrt()
+            rel_innov = (d_norm / (x_norm + 1e-6)).clamp(0.0, 1.0).detach() * valid_float
         else:
             raw_innovation = text_emb
+            rel_innov = valid_float
 
         innov_norm = (raw_innovation.float().norm(dim=-1) / math.sqrt(self.embed_dim)) * valid_mask.float()
 
         proj_dtype = self.residual_proj[0].weight.dtype
         r_tilde = self.residual_proj(raw_innovation.to(proj_dtype))  # [B, S, 2d]
+        r_tilde = (r_tilde.float() * rel_innov).to(proj_dtype)
 
         if self.fixed_fusion:
             fused = sequence_embeddings + (valid_float.to(orig_dtype) * r_tilde.to(orig_dtype))
@@ -362,6 +368,7 @@ class EventConditionedTextGate(nn.Module):
                 "innov_loss": innov_loss,
                 "gate_reg_loss": zero_scalar,
                 "innov_norm": innov_norm,
+                "rel_innov": rel_innov.squeeze(-1),
             }
 
         # Step 3: Scalar residual gate preserving exact structured bypass q_i
@@ -373,7 +380,7 @@ class EventConditionedTextGate(nn.Module):
         fused = (sequence_embeddings.float() + scale * g * r_tilde.float()).to(orig_dtype)
 
         if valid_mask.any():
-            gate_reg_loss = (g.squeeze(-1) * valid_mask.float()).sum() / valid_mask.float().sum().clamp_min(1.0)
+            gate_reg_loss = (g.squeeze(-1) * valid_mask.float()).sum() / float(max(batch_size, 1))
         else:
             gate_reg_loss = zero_scalar
 
@@ -383,4 +390,5 @@ class EventConditionedTextGate(nn.Module):
             "innov_loss": innov_loss,
             "gate_reg_loss": gate_reg_loss,
             "innov_norm": innov_norm,
+            "rel_innov": rel_innov.squeeze(-1),
         }

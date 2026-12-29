@@ -232,9 +232,15 @@ class EventPredictionModel(nn.Module):
             total_loss = total_loss + prediction_loss
 
         total_loss = total_loss / bsz
+        active_gate_mask = batch_non_pad_mask[:, :-1] & valid_text_mask[:, :-1]
+        if active_gate_mask.any() and not self.text_gate.no_text and not self.text_gate.fixed_fusion:
+            active_gate_vals = gate_info["gate"].squeeze(-1)[:, :-1]
+            gate_reg_loss = (active_gate_vals * active_gate_mask.float()).sum() / float(max(bsz, 1))
+        else:
+            gate_reg_loss = gate_info["gate_reg_loss"]
         total_loss = (
             total_loss
-            + self.dynamic_gate_reg_ratio * gate_info["gate_reg_loss"]
+            + self.dynamic_gate_reg_ratio * gate_reg_loss
             + self.innov_loss_weight * gate_info["innov_loss"]
         )
         return total_loss
